@@ -106,9 +106,12 @@ export default function CoverCanvas({ canvasRef, videoRef, itemsRef, modeRef }: 
 
   const point = useCallback((event: PointerEvent<HTMLCanvasElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
+    const scale = Math.max(rect.width / WIDTH, rect.height / HEIGHT);
+    const cropX = (WIDTH * scale - rect.width) / 2;
+    const cropY = (HEIGHT * scale - rect.height) / 2;
     return {
-      x: ((event.clientX - rect.left) * WIDTH) / rect.width,
-      y: ((event.clientY - rect.top) * HEIGHT) / rect.height,
+      x: (event.clientX - rect.left + cropX) / scale,
+      y: (event.clientY - rect.top + cropY) / scale,
     };
   }, []);
 
@@ -142,6 +145,7 @@ export default function CoverCanvas({ canvasRef, videoRef, itemsRef, modeRef }: 
 
   return (
     <canvas
+      className="studio-canvas"
       ref={canvasRef}
       width={WIDTH}
       height={HEIGHT}
@@ -149,7 +153,7 @@ export default function CoverCanvas({ canvasRef, videoRef, itemsRef, modeRef }: 
       onPointerMove={onPointerMove}
       onPointerUp={() => (dragRef.current = null)}
       onPointerCancel={() => (dragRef.current = null)}
-      style={{ width: "100%", background: "#000", touchAction: "none", cursor: "grab" }}
+      style={{ cursor: "grab" }}
     />
   );
 }

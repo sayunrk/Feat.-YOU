@@ -39,23 +39,30 @@ export default function Controls({
 
   return (
     <>
-      <style>{`button { border: 1px solid #888; border-radius: 6px; padding: 4px 10px; cursor: pointer }`}</style>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, margin: "12px 0" }}>
-        {(["stack", "split"] as ViewMode[]).map((mode) => (
-          <button
-            key={mode}
-            aria-pressed={view === mode}
-            onClick={() => onViewChange(mode)}
-            style={{ fontWeight: view === mode ? 700 : 400 }}
-          >
-            {mode === "stack" ? "Stack" : "Split screen"}
-          </button>
-        ))}
-        <button onClick={() => itemsRef.current.pop()}>Remove top cover</button>
-        <button onClick={save}>Save photo</button>
-        <label>
-          Camera size{" "}
+      <div className="studio-tools" aria-label="Canvas controls">
+        <div className="segmented-control" aria-label="Layout">
+          {(["stack", "split"] as ViewMode[]).map((mode) => (
+            <button
+              className={view === mode ? "tool-button is-active" : "tool-button"}
+              key={mode}
+              aria-pressed={view === mode}
+              onClick={() => onViewChange(mode)}
+            >
+              {mode === "stack" ? "STACK" : "SPLIT"}
+            </button>
+          ))}
+        </div>
+        <button className="tool-button" onClick={() => itemsRef.current.pop()}>
+          REMOVE COVER
+        </button>
+        <label className="tool-button upload-button">
+          ADD YOUR ART
+          <input type="file" accept="image/*" onChange={upload} />
+        </label>
+        <details className="camera-tune">
+          <summary className="tool-button">CAMERA SIZE</summary>
           <input
+            aria-label="Camera size"
             type="range"
             min={0}
             max={1}
@@ -68,12 +75,11 @@ export default function Controls({
               if (top) top.win = value;
             }}
           />
-        </label>
-        <label>
-          Upload a cover{" "}
-          <input type="file" accept="image/*" onChange={upload} />
-        </label>
+        </details>
       </div>
+      <button className="shutter-button" aria-label="Save photo" onClick={save}>
+        <span className="shutter-core" />
+      </button>
     </>
   );
 }

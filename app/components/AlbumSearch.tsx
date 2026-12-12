@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import type { Album } from "../types";
 
 type SearchResult = {
@@ -19,7 +19,8 @@ export default function AlbumSearch({ message, onMessageChange, onAddCover }: Al
   const [query, setQuery] = useState("");
   const [albums, setAlbums] = useState<Album[]>([]);
 
-  async function search() {
+  async function search(event?: FormEvent) {
+    event?.preventDefault();
     if (!query.trim()) return;
     onMessageChange("Searching…");
     try {
@@ -41,36 +42,40 @@ export default function AlbumSearch({ message, onMessageChange, onAddCover }: Al
   }
 
   return (
-    <>
-      <div style={{ display: "flex", gap: 8 }}>
-        <input
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          onKeyDown={(event) => event.key === "Enter" && search()}
-          placeholder="Artist name"
-          aria-label="Artist name"
-          style={{ flex: 1, padding: 8, border: "1px solid #888" }}
-        />
-        <button onClick={search}>Search</button>
+    <section className="bottom-tray" aria-label="Album cover search">
+      <div className="tray-topline">
+        <div>
+          <p className="eyebrow">MAKE IT YOURS</p>
+          <h2>Pick your cover<span>.</span></h2>
+        </div>
+        <form className="search-form" onSubmit={search}>
+          <input
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Search an artist or album"
+            aria-label="Search an artist or album"
+          />
+          <button type="submit" className="search-button">SEARCH <span aria-hidden="true">↗</span></button>
+        </form>
       </div>
-      <p role="status">{message}</p>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(120px, 1fr))", gap: 8 }}>
-        {albums.map((album) => (
-          <button
-            key={album.id}
-            onClick={() => onAddCover(album.url)}
-            title={album.title}
-            style={{ padding: 0, border: 0 }}
-          >
-            <img
-              src={album.url}
-              alt={album.title}
-              crossOrigin="anonymous"
-              style={{ width: "100%", display: "block" }}
-            />
-          </button>
-        ))}
-      </div>
-    </>
+      <p className="tray-message" role="status">{message}</p>
+      {albums.length > 0 ? (
+        <div className="album-results" aria-label="Search results">
+          {albums.map((album) => (
+            <button
+              className="album-card"
+              key={album.id}
+              onClick={() => onAddCover(album.url)}
+              title={`Add ${album.title}`}
+            >
+              <img src={album.url} alt="" crossOrigin="anonymous" />
+              <span>{album.title}</span>
+            </button>
+          ))}
+        </div>
+      ) : (
+        <p className="tray-hint">SEARCH FOR AN ALBUM. STEP INTO THE ART.</p>
+      )}
+    </section>
   );
 }
