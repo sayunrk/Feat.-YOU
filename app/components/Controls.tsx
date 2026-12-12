@@ -39,30 +39,34 @@ export default function Controls({
 
   return (
     <>
-      <div className="studio-tools" aria-label="Canvas controls">
-        <div className="segmented-control" aria-label="Layout">
-          {(["stack", "split"] as ViewMode[]).map((mode) => (
-            <button
-              className={view === mode ? "tool-button is-active" : "tool-button"}
-              key={mode}
-              aria-pressed={view === mode}
-              onClick={() => onViewChange(mode)}
-            >
-              {mode === "stack" ? "STACK" : "SPLIT"}
-            </button>
-          ))}
-        </div>
-        <button className="tool-button" onClick={() => itemsRef.current.pop()}>
-          REMOVE COVER
-        </button>
-        <label className="tool-button upload-button">
-          ADD YOUR ART
-          <input type="file" accept="image/*" onChange={upload} />
+      <div className="studio-controls" aria-label="Camera controls">
+        <button
+          className={view === "stack" ? "icon-button is-active" : "icon-button"}
+          aria-label="Stack layout"
+          aria-pressed={view === "stack"}
+          title="Stack layout"
+          onClick={() => onViewChange("stack")}
+        >▣</button>
+        <button
+          className={view === "split" ? "icon-button is-active" : "icon-button"}
+          aria-label="Split screen layout"
+          aria-pressed={view === "split"}
+          title="Split screen layout"
+          onClick={() => onViewChange("split")}
+        >▥</button>
+        <button
+          className="icon-button"
+          aria-label="Remove top cover"
+          title="Remove top cover"
+          onClick={() => itemsRef.current.pop()}
+        >×</button>
+        <label className="icon-button upload-icon" aria-label="Upload a cover" title="Upload a cover">
+          +<input type="file" accept="image/*" onChange={upload} />
         </label>
-        <details className="camera-tune">
-          <summary className="tool-button">CAMERA SIZE</summary>
+        <details className="size-control">
+          <summary className="icon-button" aria-label="Camera window size" title="Camera window size">◉</summary>
           <input
-            aria-label="Camera size"
+            aria-label="Camera window size"
             type="range"
             min={0}
             max={1}
@@ -77,7 +81,8 @@ export default function Controls({
           />
         </details>
       </div>
-      <button className="shutter-button" aria-label="Save photo" onClick={save}>
+
+      <button className="shutter-button" aria-label="Save photo" title="Save photo" onClick={save}>
         <span className="shutter-core" />
       </button>
     </>

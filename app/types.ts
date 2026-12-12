@@ -1,4 +1,4 @@
-export type Album = { id: number; title: string; url: string };
+export type Album = { id: number; artist: string; title: string; url: string };
 
 export type AlbumItem = {
   key: number;
